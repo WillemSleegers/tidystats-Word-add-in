@@ -13,6 +13,7 @@ const INTEGERS = [
   "number of trials",
   "truncation lag",
 ]
+const INTEGER_SYMBOLS = ["n", "N", "k"]
 const STATISTIC_INTEGERS = ["S", "T", "n", "k"]
 
 export const formatValue = (
@@ -38,7 +39,10 @@ export const formatValue = (
   }
 
   if (typeof value == "number") {
-    if (INTEGERS.includes(x.name)) {
+    if (
+      INTEGERS.includes(x.name) ||
+      INTEGER_SYMBOLS.includes(x.symbol ?? "")
+    ) {
       if (value % 1 == 0) {
         value = Intl.NumberFormat(navigator.language, {
           minimumFractionDigits: 0,
