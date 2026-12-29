@@ -1,5 +1,12 @@
 # News
 
+## 1.1.3
+
+### Changes
+
+* Fixed a bug where some counts (e.g., the number of observations and clusters of lavaan models) were shown with two decimals.
+* Updated packages.
+
 ## 1.1.2
 
 ### Changes
