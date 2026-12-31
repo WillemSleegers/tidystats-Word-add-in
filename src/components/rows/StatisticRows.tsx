@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react"
-import { makeStyles, Button, Checkbox } from "@fluentui/react-components"
+import { Button, Checkbox } from "@fluentui/react-components"
 import {
   Add24Filled,
   Add24Regular,
@@ -16,23 +16,16 @@ import {
   insertStatistics,
 } from "../../word/insertStatistics"
 
-const useStyles = makeStyles({
-  statisticsWrapper: {
-    marginLeft: "2rem",
-  },
-})
-
 const AddIcon = bundleIcon(Add24Filled, Add24Regular)
 const GearIcon = bundleIcon(Settings24Filled, Settings24Regular)
 
 type StatisticRowsProps = {
   data: (Statistic | RangedStatistic)[]
+  indentation: number
 }
 
 export const StatisticRows = (props: StatisticRowsProps) => {
-  const { data } = props
-
-  const styles = useStyles()
+  const { data, indentation } = props
 
   const [checkedIds, setCheckedIds] = useState<Set<string>>(
     () => new Set(data.map((x) => x.identifier))
@@ -52,8 +45,8 @@ export const StatisticRows = (props: StatisticRowsProps) => {
   }
 
   return (
-    <>
-      <Row indented hasBorder>
+    <div style={{ marginLeft: `${indentation}rem` }}>
+      <Row hasBorder>
         <RowName isHeader isBold>
           Statistics:
         </RowName>
@@ -70,7 +63,7 @@ export const StatisticRows = (props: StatisticRowsProps) => {
           onClick={() => insertStatistics(filterStatistics(data, checkedIds))}
         />
       </Row>
-      <div className={styles.statisticsWrapper}>
+      <div style={{ marginLeft: "1rem" }}>
         {data.map((x) => (
           <Fragment key={x.identifier}>
             <Row hasBorder>
@@ -116,6 +109,6 @@ export const StatisticRows = (props: StatisticRowsProps) => {
           </Fragment>
         ))}
       </div>
-    </>
+    </div>
   )
 }

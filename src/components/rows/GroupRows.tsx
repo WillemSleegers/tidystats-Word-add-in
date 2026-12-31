@@ -35,8 +35,10 @@ export const GroupRows = (props: GroupRowsProps) => {
             indentation={depth}
             onInsertClick={canInsertTable ? () => insertTable(x) : undefined}
           >
+            {statistics && (
+              <StatisticRows data={statistics} indentation={depth + 1} />
+            )}
             {groups && <GroupRows data={groups} depth={depth + 1} />}
-            {statistics && <StatisticRows data={x.statistics!} />}
           </Collapsible>
         )
       })}

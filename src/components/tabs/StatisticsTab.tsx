@@ -58,7 +58,9 @@ export const StatisticsTab = (props: StatisticsTabProps) => {
                     </RowName>
                     <RowValue>{x.method}</RowValue>
                   </Row>
-                  {statistics && <StatisticRows data={statistics} />}
+                  {statistics && (
+                    <StatisticRows data={statistics} indentation={1} />
+                  )}
                   {groups && <GroupRows data={groups} depth={0} />}
                 </Collapsible>
               )
