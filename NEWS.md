@@ -1,5 +1,11 @@
 # News
 
+## 1.1.4
+
+### Changes
+
+* Statistics of a group are now shown before its subgroups and indented along with the group, so it is clear which group they belong to (e.g., the N of a grouping factor in mixed models).
+
 ## 1.1.3
 
 ### Changes
